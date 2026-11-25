@@ -61,7 +61,9 @@ Get-Content $envPath | ForEach-Object {
     }
 }
 
-# 3. Start containers
+# 3. Start containers (temporarily allow native stderr since docker compose & cloudflared log info to stderr)
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 if ($NamedTunnel) {
     if ([string]::IsNullOrWhiteSpace($envMap['CLOUDFLARE_TUNNEL_TOKEN'])) {
         Write-Host "[ERROR] CLOUDFLARE_TUNNEL_TOKEN is empty in server/.env." -ForegroundColor Red
@@ -72,6 +74,12 @@ if ($NamedTunnel) {
 } else {
     Write-Host "Starting Dolibarr + MariaDB + Cloudflare Quick Tunnel..." -ForegroundColor Cyan
     docker compose --profile quick up -d
+}
+$composeExit = $LASTEXITCODE
+$ErrorActionPreference = $prevEap
+if ($composeExit -ne 0) {
+    Write-Host "[ERROR] docker compose up failed with exit code $composeExit." -ForegroundColor Red
+    exit $composeExit
 }
 
 # 4. Wait for Dolibarr HTTP response locally
@@ -104,14 +112,17 @@ if ($NamedTunnel) {
     Write-Host " Public URL:  $($envMap['DOLI_URL_ROOT']) (Cloudflare Named Tunnel)" -ForegroundColor Cyan
 } else {
     $publicUrl = $null
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     for ($i = 0; $i -lt 20; $i++) {
-        $logs = docker logs dolibarr-cloudflared 2>&1 | Out-String
+        $logs = (docker logs dolibarr-cloudflared 2>&1) -join "`n"
         if ($logs -match 'https://[a-z0-9-]+\.trycloudflare\.com') {
             $publicUrl = $matches[0]
             break
         }
         Start-Sleep -Seconds 1
     }
+    $ErrorActionPreference = $prevEap
     if ($publicUrl) {
         Write-Host " Public URL:  $publicUrl" -ForegroundColor Cyan
         Write-Host " (Open this HTTPS URL from any phone/PC on any network!)" -ForegroundColor Gray
