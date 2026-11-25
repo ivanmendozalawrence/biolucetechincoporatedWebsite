@@ -1,0 +1,8 @@
+# Never commit secrets, database dumps, or runtime logs
+.env
+backups/
+logs/
+*.sql
+*.sql.gz
+*.dump
+*.tar.gz
