@@ -1,5 +1,5 @@
 # ==============================================================================
-# Dolibarr 24.0.3 ERP/CRM + MariaDB 11 + Cloudflare Tunnel
+# Dolibarr 24.0.3 ERP/CRM (Local Files) + Bioluce Modern UI + MariaDB 11 + Cloudflare Tunnel
 # Branch: dolibarr-local-server (NEVER merge into main)
 # ==============================================================================
 
@@ -59,9 +59,13 @@ services:
       # Local-only binding; external internet traffic enters securely over HTTPS via cloudflared
       - "127.0.0.1:${DOLI_HOST_PORT:-8080}:80"
     volumes:
+      # Runs Dolibarr directly from the local files in server/dolibarr/htdocs/ (not GitHub)
+      - ./dolibarr/htdocs:/var/www/html
+      # Tracked Bioluce custom modules & modernized Discord-style UI (server/custom/bioluceui/)
+      - ./custom:/var/www/html/custom
       - dolibarr_documents:/var/www/documents
-      - dolibarr_custom:/var/www/html/custom
       - ./config/10-reverse-proxy.sh:/var/www/scripts/before-starting.d/10-reverse-proxy.sh:ro
+      - ./config/20-bioluce-ui.sh:/var/www/scripts/before-starting.d/20-bioluce-ui.sh:ro
     networks:
       - dolibarr-internal
 
@@ -95,7 +99,6 @@ services:
 volumes:
   dolibarr_mariadb_data:
   dolibarr_documents:
-  dolibarr_custom:
 
 networks:
   dolibarr-internal:

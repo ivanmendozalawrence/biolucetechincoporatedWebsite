@@ -24,7 +24,7 @@ a2enconf cloudflare-proxy >/dev/null 2>&1 || true
 CONF_FILE="/var/www/html/conf/conf.php"
 if [[ -f "${CONF_FILE}" ]] && ! grep -q "DYNAMIC_PROXY_URL_ROOT" "${CONF_FILE}"; then
     echo "[PROXY] Enabling dynamic reverse-proxy URL root in conf.php..."
-    chmod 600 "${CONF_FILE}"
+    chmod 644 "${CONF_FILE}" 2>/dev/null || true
     cat >> "${CONF_FILE}" << 'EOF'
 
 // DYNAMIC_PROXY_URL_ROOT: Support both localhost and Cloudflare Tunnel HTTPS hostnames
@@ -37,8 +37,8 @@ if (!empty($_SERVER['HTTP_HOST']) && preg_match('/^[a-zA-Z0-9.\-:]+$/', $_SERVER
     unset($_doli_scheme);
 }
 EOF
-    chown www-data:www-data "${CONF_FILE}"
-    chmod 400 "${CONF_FILE}"
+    chown www-data:www-data "${CONF_FILE}" 2>/dev/null || true
+    chmod 444 "${CONF_FILE}" 2>/dev/null || true
 fi
 
 echo "[PROXY] Reverse-proxy setup complete."

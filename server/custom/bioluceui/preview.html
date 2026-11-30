@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bioluce Modern Dolibarr UI — Interactive Preview</title>
+  <link rel="stylesheet" href="./css/bioluceui.css" />
+</head>
+<body>
+  <!-- Simulated Dolibarr 24.0.3 Top Header & Module List -->
+  <header id="id-top" class="side-nav-vert">
+    <div id="tmenu_tooltip" class="tmenu">
+      <ul class="tmenu">
+        <li id="mainmenutd_home" class="tmenusel"><div><a class="tmenulabel tmenusel" id="mainmenua_home" href="#home"><span class="mainmenuaspan">Home</span></a></div></li>
+        <li id="mainmenutd_companies" class="tmenu"><div><a class="tmenulabel tmenu" id="mainmenua_companies" href="#companies"><span class="mainmenuaspan">Third Parties</span></a></div></li>
+        <li id="mainmenutd_products" class="tmenu"><div><a class="tmenulabel tmenu" id="mainmenua_products" href="#products"><span class="mainmenuaspan">Products &amp; Stock</span></a></div></li>
+        <li id="mainmenutd_commercial" class="tmenu"><div><a class="tmenulabel tmenu" id="mainmenua_commercial" href="#commercial"><span class="mainmenuaspan">Commercial</span></a></div></li>
+        <li id="mainmenutd_billing" class="tmenu"><div><a class="tmenulabel tmenu" id="mainmenua_billing" href="#billing"><span class="mainmenuaspan">Billing &amp; Payments</span></a></div></li>
+        <li id="mainmenutd_bank" class="tmenu"><div><a class="tmenulabel tmenu" id="mainmenua_bank" href="#bank"><span class="mainmenuaspan">Banks &amp; Cash</span></a></div></li>
+        <li id="mainmenutd_project" class="tmenu"><div><a class="tmenulabel tmenu" id="mainmenua_project" href="#project"><span class="mainmenuaspan">Projects</span></a></div></li>
+        <li id="mainmenutd_hrm" class="tmenu"><div><a class="tmenulabel tmenu" id="mainmenua_hrm" href="#hrm"><span class="mainmenuaspan">HRM</span></a></div></li>
+        <li id="mainmenutd_ecm" class="tmenu"><div><a class="tmenulabel tmenu" id="mainmenua_ecm" href="#ecm"><span class="mainmenuaspan">Documents</span></a></div></li>
+        <li id="mainmenutd_agenda" class="tmenu"><div><a class="tmenulabel tmenu" id="mainmenua_agenda" href="#agenda"><span class="mainmenuaspan">Agenda</span></a></div></li>
+        <li id="mainmenutd_ticket" class="tmenu"><div><a class="tmenulabel tmenu" id="mainmenua_ticket" href="#ticket"><span class="mainmenuaspan">Support Tickets</span></a></div></li>
+        <li id="mainmenutd_tools" class="tmenu"><div><a class="tmenulabel tmenu" id="mainmenua_tools" href="#tools"><span class="mainmenuaspan">Admin Tools</span></a></div></li>
+      </ul>
+    </div>
+    <div class="login_block">
+      <span style="font-size:13px;font-weight:600;">admin &bull; Bioluce Technologies</span>
+    </div>
+  </header>
+
+  <div id="id-container">
+    <div class="side-nav">
+      <div id="id-left">
+        <div class="vmenu">
+          <div class="blockvmenupair">
+            <div class="menu_titre">My Dashboard</div>
+            <div class="menu_contenu"><a class="vsmenu" href="#overview">Overview</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#setup">Setup &amp; Modules</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#users">Users &amp; Groups</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="id-right">
+      <div class="fiche">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+          <div>
+            <h1 style="margin:0 0 4px;font-size:24px;color:#1f1f1f;font-weight:500;">Bioluce ERP Workspace</h1>
+            <p style="margin:0;color:#444746;font-size:14px;">Drag any module in the left rail across groups, collapse the rail via the top-left menu button, or pin &amp; drag dashboard cards below.</p>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <a href="#new" class="butAction">+ New Quotation</a>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;">
+          <div class="box" id="box_orders">
+            <table class="boxtable" width="100%">
+              <tr class="box_titre"><td>Recent Customer Orders (Drag card)</td></tr>
+              <tr class="oddeven"><td>Laboratory Chemistry Analyzer — <span class="badge" style="background:#dcfce7;color:#166534;">Validated</span></td></tr>
+              <tr class="oddeven"><td>ELISA Reader &amp; Reagent Pack — <span class="badge" style="background:#dbeafe;color:#1e40af;">In Progress</span></td></tr>
+            </table>
+          </div>
+          <div class="box" id="box_stock">
+            <table class="boxtable" width="100%">
+              <tr class="box_titre"><td>Inventory Alerts (Drag card)</td></tr>
+              <tr class="oddeven"><td>Clinical Chemistry Reagents — <span class="badge" style="background:#fef3c7;color:#92400e;">Low Stock</span></td></tr>
+              <tr class="oddeven"><td>Rapid Test Kits — <span class="badge" style="background:#dcfce7;color:#166534;">In Stock</span></td></tr>
+            </table>
+          </div>
+          <div class="box" id="box_tickets">
+            <table class="boxtable" width="100%">
+              <tr class="box_titre"><td>Technical Support Queue (Drag card)</td></tr>
+              <tr class="oddeven"><td>Hospital Lab Calibration Request — <span class="badge" style="background:#fee2e2;color:#991b1b;">Urgent</span></td></tr>
+              <tr class="oddeven"><td>User Training Schedule — <span class="badge" style="background:#e0e7ff;color:#3730a3;">Scheduled</span></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/bioluceui.js"></script>
+</body>
+</html>

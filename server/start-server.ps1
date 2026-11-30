@@ -18,9 +18,16 @@ function New-RandomSecret([int]$Bytes = 24) {
     return ([System.BitConverter]::ToString($buf) -replace '-', '').ToLower()
 }
 
-# 1. Ensure Docker is installed and running
+# 1. Ensure local Dolibarr files exist & Docker is installed and running
+$localDolibarr = Join-Path $ServerDir "dolibarr\htdocs\main.inc.php"
+if (-not (Test-Path $localDolibarr)) {
+    Write-Host "[ERROR] Local Dolibarr files not found at server/dolibarr/htdocs/." -ForegroundColor Red
+    Write-Host "        Clone or copy Dolibarr into server/dolibarr/ before starting." -ForegroundColor Yellow
+    exit 1
+}
+
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
-    Write-Host "[ERROR] Docker is not installed. Run .\server\setup-prerequisites.ps1 first." -ForegroundColor Red
+    Write-Host "[ERROR] Docker is not installed. Run .\server\BioluceServerSetup.exe first." -ForegroundColor Red
     exit 1
 }
 

@@ -1,7 +1,8 @@
-# Never commit secrets, database dumps, or runtime logs
+# Never commit secrets, database dumps, runtime logs, or local upstream Dolibarr clone
 .env
 backups/
 logs/
+dolibarr/
 *.sql
 *.sql.gz
 *.dump
