@@ -1,0 +1,106 @@
+# ==============================================================================
+# Dolibarr 24.0.3 ERP/CRM (Local Files) + Bioluce Modern UI + MariaDB 11 + Cloudflare Tunnel
+# Branch: dolibarr-local-server (NEVER merge into main)
+# ==============================================================================
+
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: dolibarr-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in server/.env}
+      MARIADB_DATABASE: ${MYSQL_DATABASE:-dolidb}
+      MARIADB_USER: ${MYSQL_USER:-dolidbuser}
+      MARIADB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in server/.env}
+      TZ: ${PHP_INI_DATE_TIMEZONE:-Asia/Manila}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - dolibarr_mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - dolibarr-internal
+
+  dolibarr:
+    image: dolibarr/dolibarr:${DOLIBARR_VERSION:-24.0.3}
+    container_name: dolibarr-web
+    restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+      DOLI_INIT_DEMO: ${DOLI_INIT_DEMO:-0}
+      DOLI_DB_TYPE: mysqli
+      DOLI_DB_HOST: mariadb
+      DOLI_DB_HOST_PORT: 3306
+      DOLI_DB_NAME: ${MYSQL_DATABASE:-dolidb}
+      DOLI_DB_USER: ${MYSQL_USER:-dolidbuser}
+      DOLI_DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in server/.env}
+      DOLI_URL_ROOT: ${DOLI_URL_ROOT:-http://localhost:8080}
+      DOLI_ADMIN_LOGIN: ${DOLI_ADMIN_LOGIN:-admin}
+      DOLI_ADMIN_PASSWORD: ${DOLI_ADMIN_PASSWORD:?Set DOLI_ADMIN_PASSWORD in server/.env}
+      DOLI_COMPANY_NAME: ${DOLI_COMPANY_NAME:-Bioluce Technologies}
+      DOLI_PROD: ${DOLI_PROD:-1}
+      DOLI_INSTANCE_UNIQUE_ID: ${DOLI_INSTANCE_UNIQUE_ID:?Set DOLI_INSTANCE_UNIQUE_ID in server/.env}
+      DOLI_CRON: 0
+      DOLI_CRON_KEY: ${DOLI_CRON_KEY:?Set DOLI_CRON_KEY in server/.env}
+      PHP_INI_DATE_TIMEZONE: ${PHP_INI_DATE_TIMEZONE:-Asia/Manila}
+      PHP_INI_MEMORY_LIMIT: 512M
+      PHP_INI_UPLOAD_MAX_FILESIZE: 64M
+      PHP_INI_POST_MAX_SIZE: 64M
+    ports:
+      # Local-only binding; external internet traffic enters securely over HTTPS via cloudflared
+      - "127.0.0.1:${DOLI_HOST_PORT:-8080}:80"
+    volumes:
+      # Runs Dolibarr directly from the local files in server/dolibarr/htdocs/ (not GitHub)
+      - ./dolibarr/htdocs:/var/www/html
+      # Tracked Bioluce custom modules & modernized Discord-style UI (server/custom/bioluceui/)
+      - ./custom:/var/www/html/custom
+      - dolibarr_documents:/var/www/documents
+      - ./config/10-reverse-proxy.sh:/var/www/scripts/before-starting.d/10-reverse-proxy.sh:ro
+      - ./config/20-bioluce-ui.sh:/var/www/scripts/before-starting.d/20-bioluce-ui.sh:ro
+      - ./config/30-performance.sh:/var/www/scripts/before-starting.d/30-performance.sh:ro
+    networks:
+      - dolibarr-internal
+
+  # Default mode: Cloudflare Quick Tunnel (instant HTTPS URL, no domain/account needed)
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: dolibarr-cloudflared
+    restart: unless-stopped
+    profiles: ["quick"]
+    depends_on:
+      - dolibarr
+    command: tunnel --no-autoupdate --protocol http2 --url http://dolibarr:80
+    networks:
+      - dolibarr-internal
+
+  # Optional upgrade mode: Cloudflare Named Tunnel with your own custom domain
+  # Run via: .\start-server.ps1 -NamedTunnel
+  cloudflared-named:
+    image: cloudflare/cloudflared:latest
+    container_name: dolibarr-cloudflared-named
+    restart: unless-stopped
+    profiles: ["named"]
+    depends_on:
+      - dolibarr
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    command: tunnel --no-autoupdate run
+    networks:
+      - dolibarr-internal
+
+volumes:
+  dolibarr_mariadb_data:
+  dolibarr_documents:
+
+networks:
+  dolibarr-internal:
+    driver: bridge
