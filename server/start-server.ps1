@@ -122,9 +122,10 @@ if ($NamedTunnel) {
     $prevEap = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     for ($i = 0; $i -lt 20; $i++) {
-        $logs = (docker logs dolibarr-cloudflared 2>&1) -join "`n"
-        if ($logs -match 'https://[a-z0-9-]+\.trycloudflare\.com') {
-            $publicUrl = $matches[0]
+        $logs = (docker logs --tail 120 dolibarr-cloudflared 2>&1) -join "`n"
+        $allMatches = [regex]::Matches($logs, 'https://[a-z0-9-]+\.trycloudflare\.com')
+        if ($allMatches.Count -gt 0) {
+            $publicUrl = $allMatches[$allMatches.Count - 1].Value
             break
         }
         Start-Sleep -Seconds 1

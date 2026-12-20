@@ -34,8 +34,8 @@ activate_bioluce_ui() {
                 if ($res && $res->num_rows > 0) {
                     $constants = array(
                         "MAIN_MODULE_BIOLUCEUI" => "1",
-                        "MAIN_MODULE_BIOLUCEUI_CSS" => "[\"/bioluceui/css/bioluceui.css\"]",
-                        "MAIN_MODULE_BIOLUCEUI_JS" => "[\"/bioluceui/js/bioluceui.js\"]",
+                        "MAIN_MODULE_BIOLUCEUI_CSS" => "[\"/bioluceui/css/bioluceui.css.php\"]",
+                        "MAIN_MODULE_BIOLUCEUI_JS" => "[\"/bioluceui/js/bioluceui.js.php\"]",
                         "THEME_ELDY_TOPMENU_BACK1" => "29,41,66",
                         "THEME_ELDY_VERMENU_BACK1" => "15,23,42",
                         "THEME_ELDY_ENABLE_PERSONALIZED" => "1",
@@ -59,6 +59,18 @@ activate_bioluce_ui() {
         }
         echo "[BIOLUCE-UI] Database initialization still pending; activate Bioluce Modern UI from Setup -> Modules if needed.\n";
     '
+    # Seed official Philippine PSGC Regions & Provinces into Dolibarr dictionaries if missing
+    if [[ -f /var/www/html/custom/bioluceui/scripts/sync_psgc_db.php ]]; then
+        php -r '
+            $m = @new mysqli(getenv("DOLI_DB_HOST") ?: "mariadb", getenv("DOLI_DB_USER") ?: "dolidbuser", getenv("DOLI_DB_PASSWORD") ?: "", getenv("DOLI_DB_NAME") ?: "dolidb", (int)(getenv("DOLI_DB_HOST_PORT") ?: 3306));
+            if ($m && !$m->connect_errno) {
+                $r = @$m->query("SELECT COUNT(*) AS c FROM llx_c_regions r JOIN llx_c_country c ON r.fk_pays=c.rowid WHERE c.code=\"PH\"");
+                $row = $r ? $r->fetch_assoc() : null;
+                exit(($row && (int)$row["c"] >= 17) ? 0 : 1);
+            }
+            exit(1);
+        ' || php /var/www/html/custom/bioluceui/scripts/sync_psgc_db.php || true
+    fi
 }
 
 # Run asynchronously so first-boot DB migration is never blocked

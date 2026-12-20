@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bioluce Modern Dolibarr UI — Interactive Preview</title>
-  <link rel="stylesheet" href="./css/bioluceui.css" />
+  <link rel="stylesheet" href="./css/bioluceui.css?v=20261220d" />
 </head>
 <body>
   <!-- Simulated Dolibarr 24.0.3 Top Header & Module List -->
@@ -35,10 +35,31 @@
       <div id="id-left">
         <div class="vmenu">
           <div class="blockvmenupair">
-            <div class="menu_titre">My Dashboard</div>
-            <div class="menu_contenu"><a class="vsmenu" href="#overview">Overview</a></div>
-            <div class="menu_contenu"><a class="vsmenu" href="#setup">Setup &amp; Modules</a></div>
-            <div class="menu_contenu"><a class="vsmenu" href="#users">Users &amp; Groups</a></div>
+            <div class="menu_titre"><a class="vmenu" href="#employees">Employees</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#emp-new">New employee</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#emp-list">List</a></div>
+          </div>
+          <div class="blockvmenuimpair">
+            <div class="menu_titre"><a class="vmenu" href="#skills">Skills Management</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#skills-list">Skills</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#job-profiles">Job profiles</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#emp-positions">Employee positions</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#competency">Competency assessments</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#skill-compare">Skill comparison</a></div>
+          </div>
+          <div class="blockvmenupair">
+            <div class="menu_titre"><a class="vmenu" href="#leave">Leave</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#leave-new">New</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#leave-collective">New collective leave</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#leave-list">List</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#leave-balance">Balance of leave</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#leave-monthly">Monthly statement</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#leave-logs">View change logs</a></div>
+          </div>
+          <div class="blockvmenuimpair">
+            <div class="menu_titre"><a class="vmenu" href="#expense">Expense Reports</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#expense-new">New</a></div>
+            <div class="menu_contenu"><a class="vsmenu" href="#expense-list">List</a></div>
           </div>
         </div>
       </div>
@@ -79,10 +100,121 @@
             </table>
           </div>
         </div>
+
+        <h2 style="margin:24px 0 10px;font-size:17px;font-weight:600;">Interactive Orders Table (Drag Columns • Resize Widths • Instant Client Filter)</h2>
+        <form id="searchFormList" method="POST" action="#should-not-reload" name="formfilter">
+          <input type="hidden" name="contextpage" value="preview_orders" />
+          <div class="div-table-responsive">
+            <table class="tagtable nobottomiftotal liste">
+              <tbody>
+                <tr class="liste_titre_filter">
+                  <td class="liste_titre" data-key="ref"><input type="text" name="search_ref" placeholder="Filter ref..." /></td>
+                  <td class="liste_titre" data-key="client"><input type="text" name="search_client" placeholder="Filter client..." /></td>
+                  <td class="liste_titre" data-key="product"><input type="text" name="search_product" placeholder="Filter product..." /></td>
+                  <td class="liste_titre" data-key="amount"><input type="text" name="search_amount" placeholder="e.g. >5000" /></td>
+                  <td class="liste_titre" data-key="status">
+                    <select name="search_status">
+                      <option value="-1">All</option>
+                      <option value="1">Validated</option>
+                      <option value="2">In Progress</option>
+                      <option value="3">Draft</option>
+                    </select>
+                  </td>
+                  <td class="liste_titre center actioncolumn">
+                    <button type="submit" class="liste_titre button_search" name="button_search_x" value="x" title="Filter">&#128269;</button>
+                    <button type="submit" class="liste_titre button_removefilter" name="button_removefilter_x" value="x" title="Clear">&times;</button>
+                  </td>
+                </tr>
+                <tr class="liste_titre">
+                  <th class="liste_titre" data-key="ref"><a href="#sort-ref">Ref</a></th>
+                  <th class="liste_titre" data-key="client"><a href="#sort-client">Third Party</a></th>
+                  <th class="liste_titre" data-key="product"><a href="#sort-product">Product / System</a></th>
+                  <th class="liste_titre" data-key="amount"><a href="#sort-amount">Amount (USD)</a></th>
+                  <th class="liste_titre" data-key="status"><a href="#sort-status">Status</a></th>
+                  <th class="liste_titre center actioncolumn"><input type="checkbox" class="checkallactions" id="checkforselects" /></th>
+                </tr>
+                <tr class="oddeven">
+                  <td>SO2612-001</td>
+                  <td>Metro General Hospital</td>
+                  <td>Chemistry Analyzer Pro X4</td>
+                  <td>18,500.00</td>
+                  <td><span class="badge" style="background:#dcfce7;color:#166534;">Validated</span></td>
+                  <td class="center"><input type="checkbox" class="checkforselect" name="toselect[]" value="1" /></td>
+                </tr>
+                <tr class="oddeven">
+                  <td>SO2612-002</td>
+                  <td>Pacific Diagnostics Lab</td>
+                  <td>ELISA Microplate Reader</td>
+                  <td>6,400.00</td>
+                  <td><span class="badge" style="background:#dbeafe;color:#1e40af;">In Progress</span></td>
+                  <td class="center"><input type="checkbox" class="checkforselect" name="toselect[]" value="2" /></td>
+                </tr>
+                <tr class="oddeven">
+                  <td>SO2612-003</td>
+                  <td>St. Luke Medical Center</td>
+                  <td>Hematology Reagent Kit (50x)</td>
+                  <td>2,150.00</td>
+                  <td><span class="badge" style="background:#dcfce7;color:#166534;">Validated</span></td>
+                  <td class="center"><input type="checkbox" class="checkforselect" name="toselect[]" value="3" /></td>
+                </tr>
+                <tr class="oddeven">
+                  <td>SO2612-004</td>
+                  <td>Northstar BioLabs</td>
+                  <td>Centrifuge High-Speed 24R</td>
+                  <td>9,800.00</td>
+                  <td><span class="badge" style="background:#fef3c7;color:#92400e;">Draft</span></td>
+                  <td class="center"><input type="checkbox" class="checkforselect" name="toselect[]" value="4" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </form>
+
+        <h2 style="margin:24px 0 10px;font-size:17px;font-weight:600;">Address Settings Preview (Philippines PSGC Integration)</h2>
+        <form id="psgcPreviewForm" method="POST" action="#no-submit">
+          <table class="noborder" style="width:100%;">
+            <tbody>
+              <tr class="oddeven">
+                <td style="width:180px;font-weight:600;">Country</td>
+                <td>
+                  <select name="country_id" id="selectcountry_id">
+                    <option value="182" selected>Philippines (PH)</option>
+                    <option value="11">United States (US)</option>
+                  </select>
+                </td>
+              </tr>
+              <tr class="oddeven">
+                <td style="font-weight:600;">Address</td>
+                <td><textarea name="address" id="address" rows="2" style="width:100%;max-width:720px;"></textarea></td>
+              </tr>
+              <tr class="oddeven">
+                <td style="font-weight:600;">Zip / Town</td>
+                <td style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input type="text" name="zipcode" id="zipcode" placeholder="Zip" style="width:120px;" />
+                  <input type="text" name="town" id="town" placeholder="City / Municipality" style="width:260px;" />
+                </td>
+              </tr>
+              <tr class="oddeven">
+                <td style="font-weight:600;">State / Province</td>
+                <td>
+                  <select name="state_id" id="state_id">
+                    <option value="">-- Select State/Province --</option>
+                    <option value="1039">13000 - Metro Manila (NCR)</option>
+                    <option value="1055">04010 - Batangas</option>
+                    <option value="1056">04021 - Cavite</option>
+                    <option value="1057">04034 - Laguna</option>
+                    <option value="1058">04056 - Quezon</option>
+                    <option value="1059">04058 - Rizal</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </form>
       </div>
     </div>
   </div>
 
-  <script src="./js/bioluceui.js"></script>
+  <script src="./js/bioluceui.js?v=20261220d"></script>
 </body>
 </html>

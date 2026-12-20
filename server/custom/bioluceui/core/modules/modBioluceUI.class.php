@@ -33,8 +33,8 @@ class modBioluceUI extends DolibarrModules
 		$this->picto = 'fa-layer-group';
 
 		$this->module_parts = array(
-			'css' => array('/bioluceui/css/bioluceui.css'),
-			'js' => array('/bioluceui/js/bioluceui.js'),
+			'css' => array('/bioluceui/css/bioluceui.css.php'),
+			'js' => array('/bioluceui/js/bioluceui.js.php'),
 		);
 
 		$this->dirs = array();

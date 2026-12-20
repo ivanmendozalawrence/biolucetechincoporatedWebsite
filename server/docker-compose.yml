@@ -66,6 +66,7 @@ services:
       - dolibarr_documents:/var/www/documents
       - ./config/10-reverse-proxy.sh:/var/www/scripts/before-starting.d/10-reverse-proxy.sh:ro
       - ./config/20-bioluce-ui.sh:/var/www/scripts/before-starting.d/20-bioluce-ui.sh:ro
+      - ./config/30-performance.sh:/var/www/scripts/before-starting.d/30-performance.sh:ro
     networks:
       - dolibarr-internal
 
@@ -77,7 +78,7 @@ services:
     profiles: ["quick"]
     depends_on:
       - dolibarr
-    command: tunnel --no-autoupdate --url http://dolibarr:80
+    command: tunnel --no-autoupdate --protocol http2 --url http://dolibarr:80
     networks:
       - dolibarr-internal
 
